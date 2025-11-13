@@ -1,0 +1,328 @@
+/* ROOT & BASE STYLES */
+:root {
+  --primary-color: #4a6bff;
+  --secondary-color: #3a5bef;
+  --text-color: #333;
+  --light-bg: #f5f7fa;
+  --card-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--light-bg);
+  color: var(--text-color);
+  line-height: 1.6;
+  padding: 20px;
+}
+
+/*  LAYOUT STYLES  */
+header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+header h1 {
+  color: var(--primary-color);
+  margin-bottom: 10px;
+}
+
+.creator-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.form-section, 
+.preview-section {
+  flex: 1;
+  min-width: 300px;
+  background: #fff;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: var(--card-shadow);
+}
+
+/*  FORM STYLES  */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.form-group input[type="text"],
+.form-group input[type="tel"],
+.form-group input[type="color"], 
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 16px;
+  font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+
+.form-group textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.image-preview {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: #eee;
+  margin-top: 10px;
+  overflow: hidden;
+  border: 2px solid #ddd;
+}
+
+.image-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+button {
+  background: var(--primary-color);
+  color: #fff;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background 0.3s;
+}
+
+button:hover {
+  background: var(--secondary-color);
+}
+
+/*  CARD PREVIEW STYLES  */
+.card-preview-container {
+  margin: 20px 0;
+  background: white !important;
+  padding: 20px;
+  width: fit-content;
+}
+
+.card {
+  width: 100%;
+  max-width: 350px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 10px;
+  overflow: visible;
+  box-shadow: var(--card-shadow);
+  transition: transform 0.3s;
+  position: relative;
+  backface-visibility: visible;
+  will-change: transform;
+  contain: none;
+  transform-style: preserve-3d;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card-header {
+  padding: 20px;
+  text-align: center;
+  background: var(--primary-color);
+  color: #fff;
+  position: relative;
+  z-index: 1;
+}
+
+.card-body {
+  padding: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.card-name {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.card-profession {
+  font-size: 16px;
+  color: rgba(255,255,255,0.8);
+  margin-bottom: 15px;
+}
+
+.card-photo {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  margin: 0 auto 15px;
+  overflow: hidden;
+  border: 3px solid #fff;
+  position: relative;
+}
+
+.card-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  image-rendering: optimizeQuality;
+}
+
+/*  SERVICES LIST FIX */
+.card-body ul {
+  list-style: disc inside; /* ensures bullets appear */
+  padding-left: 20px;
+  margin: 10px 0;
+  color: var(--text-color);
+}
+
+.card-body ul li {
+  margin-bottom: 5px;
+  font-size: 14px;
+  position: relative;
+}
+
+/* optional: colored bullets to match theme */
+.card-body ul li::marker {
+  color: var(--primary-color);
+}
+
+/* CONTACT STYLES */
+.card-contact {
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #eee;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.contact-item i {
+  margin-right: 10px;
+  color: var(--primary-color);
+}
+
+.card-contact ul {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0 0;
+}
+
+.card-contact li {
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.card-contact li strong {
+  color: var(--primary-color);
+  margin-right: 5px;
+}
+
+/* TEMPLATE VARIANTS */
+.card.template1 .card-header {
+  background: linear-gradient(135deg, var(--primary-color) 0%, #3a5bef 100%);
+}
+
+.card.template2 {
+  border: 2px solid var(--primary-color);
+}
+
+.card.template2 .card-header {
+  background: #fff;
+  color: var(--primary-color);
+  border-bottom: 2px solid var(--primary-color);
+}
+
+.card.template2 .card-name,
+.card.template2 .card-profession {
+  color: var(--primary-color);
+}
+
+.card.template3 .card-header {
+  background: #333;
+}
+
+/*  SHARE SECTION  */
+.share-section {
+  margin-top: 20px;
+  padding: 15px;
+  background: #f9f9f9;
+  border-radius: 5px;
+}
+
+#share-link {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+}
+
+#download-btn {
+  background: #28a745;
+  margin-left: 10px;
+}
+
+#download-btn:hover {
+  background: #218838;
+}
+
+/* HTML2CANVAS FIXES  */
+.html2canvas-container { 
+  width: 100% !important;
+  height: auto !important;
+}
+
+/* TOAST NOTIFICATION */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #333;
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: 4px; 
+  z-index: 1000;
+  animation: fadeIn 0.3s, fadeOut 0.3s 2.7s;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(20px); }
+}
+
+/*  RESPONSIVE STYLES  */
+@media (max-width: 768px) {
+  .creator-container {
+    flex-direction: column;
+  }
+  
+  .form-section,
+  .preview-section {
+    width: 100%;
+  }
+}

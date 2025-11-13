@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Digital Business Card Creator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.3/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.3/firebase-firestore.js"></script>
+
+</head>
+<body>
+    <header>
+        <h1>Create Your Digital Business Card</h1>
+        <p>Get a professional online presence in minutes</p>
+    </header>
+
+    <main class="creator-container">
+        <section class="form-section">
+            <h2>Your Informattion</h2>
+
+
+
+            <form id="card-form">
+                <div class="form-group">
+                    <label for="name">Your Name/Business</label>
+                    <input type="text" id="name" placeholder="John Doe or John's Barber Shop" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="profession">Profession/Service</label>
+                    <input type="text" id="profession" placeholder="Barber, Tailor, Makeup Artist" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="photo">Profile Photo</label>
+                    <input type="file" id="photo" accept="image/*">
+                    <div class="image-preview" id="image-preview"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="services">Services Offered</label>
+                    <textarea id="services" placeholder="List your services (separate with commas)"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="whatsapp">WhatsApp Number</label>
+                    <input type="tel" id="whatsapp" placeholder="+1234567890">
+                </div>
+                
+                <div class="form-group">
+                    <label for="location">Location</label>
+                    <input type="text" id="location" placeholder="Your business address">
+                </div>
+                
+                <div class="form-group">
+                    <label for="hours">Business Hours</label>
+                    <input type="text" id="hours" placeholder="Mon-Fri: 9AM-6PM">
+                </div>
+                
+                <div class="form-group">
+                    <label for="template">Choose Template</label>
+                    <select id="template">
+                        <option value="template1">Modern</option>
+                        <option value="template2">Classic</option>
+                        <option value="template3">Minimal</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="color">Primary Color</label>
+                    <input type="color" id="color" value="#4a6bff">
+                </div>
+                
+                <button type="button" id="save-btn">Save Card</button>
+            </form>
+        </section>
+        
+        <section class="preview-section">
+            <h2>Live Preview</h2>
+            <div class="card-preview-container">
+                <div class="card" id="card-preview">
+                    <!-- This will be populated by JavaScript -->
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <button id="generate-btn">Generate Shareable Link</button>
+                <button id="download-btn" disabled>Download as Image</button>
+            </div>
+            
+            <div class="share-section" id="share-section" style="display: none;">
+                <h3>Your Shareable Link:</h3>
+                <input type="text" id="share-link" readonly>
+                <button id="copy-link">Copy Link</button>
+                <div class="qr-code" id="qr-code"></div>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="script.js"></script>
+
+</body>
+</html>
